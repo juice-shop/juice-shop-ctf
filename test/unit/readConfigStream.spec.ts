@@ -100,3 +100,12 @@ test('rejects when insertHints is invalid', async () => {
   const stream = generateStream('http://thejuiceshopurl.com', 'theCtfKey', 'invalidValue')
   await assert.rejects(() => readConfigStream(stream), Error)
 })
+
+test('rejects with an error when the config stream emits an error', async () => {
+  const stream = new Readable({ read () {} })
+  process.nextTick(() => {
+    stream.destroy(new Error('ENOENT: no such file or directory'))
+  })
+
+  await assert.rejects(() => readConfigStream(stream), /ENOENT: no such file or directory/)
+})
