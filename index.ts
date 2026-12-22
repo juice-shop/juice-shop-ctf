@@ -40,7 +40,7 @@ const argv = yargs
   .help()
   .argv as Argv
 
-const DEFAULT_JUICE_SHOP_URL = 'http://localhost:3000/'
+const DEFAULT_JUICE_SHOP_URL = 'http://localhost:3000'
 
 const questions = [
   {

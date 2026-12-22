@@ -21,6 +21,22 @@ describe("Challenges", () => {
     assert.deepEqual(result, { c1: {}, c2: {} });
   });
 
+  it("should strip trailing slashes from the given URL", async () => {
+    let requestedUrl = "";
+    const result = await fetchChallenges("http://localhost:3000///", false, {
+      fetch: async (url) => {
+        requestedUrl = url as string;
+        return new Response(JSON.stringify({ data: [] }), {
+          status: 200,
+          headers: { "Content-Type": "application/json" },
+        });
+      },
+    });
+
+    assert.equal(requestedUrl, "http://localhost:3000/api/Challenges");
+    assert.deepEqual(result, []);
+  });
+
   it("should log retrieval error to console", async () => {
     await assert.rejects(
       () => fetchChallenges("http://localh_%&$§rst:3000", false, {
