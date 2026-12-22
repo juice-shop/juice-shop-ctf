@@ -18,9 +18,10 @@ async function fetchChallenges (
   const options = { agent }
 
   try {
+    const baseUrl = juiceShopUrl.replace(/\/+$/, '')
     const response = await fetch(
-  `${juiceShopUrl}/api/Challenges`,
-  options as RequestInit | undefined
+      `${baseUrl}/api/Challenges`,
+      options as RequestInit | undefined
     )
 
     if (!response.ok) {

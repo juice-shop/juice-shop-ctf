@@ -23,9 +23,10 @@ async function fetchHints (
   const options = { agent }
 
   try {
+    const baseUrl = juiceShopUrl.replace(/\/+$/, '')
     const response = await fetch(
-  `${juiceShopUrl}/api/Hints`,
-  options as RequestInit | undefined
+      `${baseUrl}/api/Hints`,
+      options as RequestInit | undefined
     )
 
     if (!response.ok) {
