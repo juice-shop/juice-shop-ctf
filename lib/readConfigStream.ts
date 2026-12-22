@@ -30,6 +30,9 @@ async function readConfigStream (stream: NodeJS.ReadableStream): Promise<ConfigD
     stream.on('data', (chunk: Buffer | string) => {
       data += chunk.toString()
     })
+    stream.on('error', (error) => {
+      reject(error)
+    })
     stream.on('end', () => {
       try {
         yaml.loadAll(data, (doc: unknown) => {
